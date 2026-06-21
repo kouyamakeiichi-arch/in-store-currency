@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>お店のお得ウォレット — 手数料ゼロの店内専用デジタル通貨</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap');
+:root{
+  --black:#080808;--dark:#101010;--dark2:#181818;--dark3:#242424;
+  --accent:#c8860a;--accent2:#e8a82a;--accent3:#f5c84a;
+  --white:#f0ece4;--gray:#6a6660;--gray2:#3a3630;
+  --border:rgba(200,134,10,0.2);--border2:rgba(200,134,10,0.4);
+  --green:#2a9a5a;--red:#c0392b;--radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--black);color:var(--white);max-width:480px;margin:0 auto;overflow-x:hidden}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:100;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;background:rgba(8,8,8,0.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.15em;color:var(--accent2)}
+.nav-cta{padding:8px 16px;background:var(--accent);color:var(--black);border:none;border-radius:20px;font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:.12em;cursor:pointer;text-decoration:none;display:inline-block}
+.nav-cta:active{opacity:.8}
+
+/* ===== HERO ===== */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 24px 60px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(200,134,10,0.1),transparent 70%);pointer-events:none}
+.hero-badge{display:inline-block;padding:6px 16px;border:1px solid var(--border2);border-radius:20px;font-size:11px;color:var(--accent2);letter-spacing:.15em;margin-bottom:24px;background:rgba(200,134,10,0.08)}
+.hero-title{font-family:'Noto Sans JP',sans-serif;font-size:36px;font-weight:900;line-height:1.25;letter-spacing:-.01em;margin-bottom:16px}
+.hero-title span{color:var(--accent2)}
+.hero-sub{font-size:14px;color:var(--gray);line-height:1.9;margin-bottom:32px}
+.hero-btns{display:flex;flex-direction:column;gap:12px;width:100%;padding:0 8px}
+.btn-hero{width:100%;padding:18px;border-radius:var(--radius);border:none;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.2em;cursor:pointer;transition:all .15s;text-decoration:none;display:block;text-align:center}
+.btn-hero:active{transform:scale(0.97)}
+.btn-primary{background:var(--accent);color:var(--black)}
+.btn-outline{background:transparent;color:var(--accent2);border:1px solid var(--border2)}
+.hero-note{font-size:11px;color:var(--gray);margin-top:20px;letter-spacing:.06em}
+
+/* ===== SECTION ===== */
+section{padding:64px 24px}
+.section-label{font-size:10px;font-weight:700;color:var(--accent);letter-spacing:.25em;margin-bottom:12px;text-align:center}
+.section-title{font-size:26px;font-weight:900;text-align:center;line-height:1.35;margin-bottom:8px}
+.section-sub{font-size:13px;color:var(--gray);text-align:center;line-height:1.9;margin-bottom:40px}
+
+/* ===== PROBLEM ===== */
+.problem-section{background:var(--dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.problem-cards{display:flex;flex-direction:column;gap:12px}
+.problem-card{display:flex;gap:14px;align-items:flex-start;padding:16px;background:var(--dark2);border:1px solid var(--border);border-radius:var(--radius)}
+.problem-icon{font-size:28px;flex-shrink:0}
+.problem-text-title{font-size:14px;font-weight:700;margin-bottom:4px}
+.problem-text-desc{font-size:12px;color:var(--gray);line-height:1.8}
+
+/* ===== FEATURES ===== */
+.features-grid{display:flex;flex-direction:column;gap:16px}
+.feature-card{background:var(--dark2);border:1px solid var(--border);border-radius:var(--radius);padding:20px;position:relative;overflow:hidden}
+.feature-card::before{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;border-radius:50%;background:rgba(200,134,10,0.06)}
+.feature-num{font-family:'Bebas Neue',sans-serif;font-size:48px;color:rgba(200,134,10,0.15);line-height:1;margin-bottom:4px}
+.feature-title{font-size:16px;font-weight:700;margin-bottom:8px;color:var(--white)}
+.feature-desc{font-size:13px;color:var(--gray);line-height:1.9}
+.feature-tag{display:inline-block;padding:3px 10px;background:rgba(200,134,10,0.12);color:var(--accent2);border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.08em;margin-top:10px}
+
+/* ===== SIMULATION ===== */
+.sim-section{background:var(--dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.sim-cards{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.sim-card{border-radius:var(--radius);overflow:hidden}
+.sim-head{padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+.sim-head-title{font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:.1em}
+.sim-head-tag{font-size:10px;font-weight:700}
+.sim-body{padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.sim-row{display:flex;justify-content:space-between;font-size:12px}
+.sim-row-label{color:var(--gray)}
+.sim-row-val{font-family:'DM Mono',monospace;font-weight:500}
+.sim-divider{height:1px;background:rgba(255,255,255,0.06);margin:4px 0}
+.sim-total{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.sim-metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.sim-metric{background:rgba(0,0,0,0.2);border-radius:8px;padding:8px;text-align:center}
+.sim-metric-label{font-size:9px;color:var(--gray);margin-bottom:3px;letter-spacing:.08em}
+.sim-metric-val{font-family:'DM Mono',monospace;font-size:15px;font-weight:500}
+.sim-note{font-size:11px;color:var(--gray);line-height:1.9;padding:10px 14px;background:rgba(200,134,10,0.06);border-radius:var(--radius);border-left:3px solid var(--accent)}
+
+/* ===== HOW IT WORKS ===== */
+.steps{display:flex;flex-direction:column;gap:0}
+.step-item{display:flex;gap:16px;align-items:flex-start;padding-bottom:24px;position:relative}
+.step-item:not(:last-child)::before{content:'';position:absolute;left:15px;top:32px;bottom:0;width:1px;background:var(--border)}
+.step-circle{width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--black);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:16px;flex-shrink:0;position:relative;z-index:1}
+.step-content-title{font-size:14px;font-weight:700;margin-bottom:4px;margin-top:4px}
+.step-content-desc{font-size:12px;color:var(--gray);line-height:1.8}
+
+/* ===== PRICING ===== */
+.pricing-card{background:var(--dark2);border:1px solid var(--border2);border-radius:var(--radius);overflow:hidden;margin-bottom:16px}
+.pricing-head{background:rgba(200,134,10,0.12);padding:20px;text-align:center;border-bottom:1px solid var(--border)}
+.pricing-name{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.2em;color:var(--accent2);margin-bottom:4px}
+.pricing-price{font-family:'DM Mono',monospace;font-size:48px;font-weight:500;color:var(--white);line-height:1}
+.pricing-price span{font-size:18px;opacity:.6}
+.pricing-period{font-size:12px;color:var(--gray);margin-top:4px}
+.pricing-features{padding:20px;display:flex;flex-direction:column;gap:12px}
+.pricing-feature{display:flex;align-items:center;gap:10px;font-size:13px}
+.pricing-feature::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0}
+.pricing-cta{width:calc(100% - 40px);margin:0 20px 20px;padding:16px;background:var(--accent);color:var(--black);border:none;border-radius:var(--radius);font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.18em;cursor:pointer;display:block;text-align:center;text-decoration:none}
+.pricing-cta:active{opacity:.85}
+.pricing-note{font-size:11px;color:var(--gray);text-align:center;padding-bottom:16px;letter-spacing:.06em}
+
+/* ===== DOWNLOAD ===== */
+.download-section{background:var(--dark);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.download-cards{display:flex;flex-direction:column;gap:10px}
+.download-card{display:flex;align-items:center;gap:14px;padding:16px;background:var(--dark2);border:1px solid var(--border);border-radius:var(--radius);text-decoration:none;transition:border-color .15s}
+.download-card:active{border-color:var(--accent2)}
+.download-icon{width:44px;height:44px;border-radius:10px;background:rgba(200,134,10,0.12);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.download-info{flex:1}
+.download-name{font-size:14px;font-weight:700;color:var(--white);margin-bottom:3px}
+.download-desc{font-size:11px;color:var(--gray)}
+.download-arrow{color:var(--accent);font-size:18px}
+
+/* ===== CONTACT ===== */
+.contact-card{background:var(--dark2);border:1px solid var(--border);border-radius:var(--radius);padding:24px;text-align:center}
+.contact-title{font-size:18px;font-weight:700;margin-bottom:8px}
+.contact-desc{font-size:13px;color:var(--gray);line-height:1.9;margin-bottom:20px}
+.contact-email{display:inline-block;padding:14px 24px;background:var(--dark3);border:1px solid var(--border2);border-radius:var(--radius);font-family:'DM Mono',monospace;font-size:13px;color:var(--accent2);text-decoration:none;word-break:break-all}
+.contact-email:active{background:var(--accent);color:var(--black)}
+.contact-note{font-size:11px;color:var(--gray);margin-top:12px;line-height:1.8}
+
+/* ===== FOOTER ===== */
+footer{padding:32px 24px;text-align:center;border-top:1px solid var(--border)}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.2em;color:var(--accent2);margin-bottom:8px}
+.footer-copy{font-size:11px;color:var(--gray);letter-spacing:.08em;line-height:1.8}
+
+/* ===== ANIMATIONS ===== */
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">お店のお得ウォレット</div>
+  <a href="#contact" class="nav-cta">お問い合わせ</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">STORE WALLET — 手数料ゼロ</div>
+  <h1 class="hero-title">
+    カード手数料を<br><span>お客さんへの<br>ボーナス</span>に変える
+  </h1>
+  <p class="hero-sub">
+    現金・PayPayでチャージして使う<br>お店専用のデジタル通貨アプリ。<br>
+    導入費用ゼロ・年間¥5,000で始められます。
+  </p>
+  <div class="hero-btns">
+    <a href="#pricing" class="btn-hero btn-primary">導入を検討する</a>
+    <a href="#how" class="btn-hero btn-outline">仕組みを見る</a>
+  </div>
+  <div class="hero-note">※ スマホ・タブレットのブラウザで動作。インストール不要。</div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem-section">
+  <div class="section-label">PROBLEM</div>
+  <h2 class="section-title">こんな悩みありませんか？</h2>
+  <div class="problem-cards fade-in">
+    <div class="problem-card">
+      <div class="problem-icon">💳</div>
+      <div>
+        <div class="problem-text-title">カード手数料が重い</div>
+        <div class="problem-text-desc">PayPayやクレジットカードの手数料が売上から2〜3%引かれる。積み重なると大きな損失に。</div>
+      </div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">🔄</div>
+      <div>
+        <div class="problem-text-title">リピーターが増えない</div>
+        <div class="problem-text-desc">お客さんへのポイントや特典がない。他の店との差別化ができていない。</div>
+      </div>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">📊</div>
+      <div>
+        <div class="problem-text-title">売上管理が面倒</div>
+        <div class="problem-text-desc">チャージ・支払い・売上の記録をまとめて管理できていない。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-label">FEATURES</div>
+  <h2 class="section-title">3つの特徴</h2>
+  <div class="features-grid">
+    <div class="feature-card fade-in">
+      <div class="feature-num">01</div>
+      <div class="feature-title">手数料ゼロで運用できる</div>
+      <div class="feature-desc">現金チャージなら手数料は一切かかりません。¥5,000の売上が¥5,000そのまま手元に残ります。PayPayでのチャージにも対応。</div>
+      <div class="feature-tag">手数料 ¥0</div>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-num">02</div>
+      <div class="feature-title">¥175のコストで¥1,000の満足感</div>
+      <div class="feature-desc">プレミアム設定でチャージにボーナスを付与。¥5,000チャージで¥6,000分使えるお得感がリピートを生みます。ボーナス1杯の原価はわずか¥175。</div>
+      <div class="feature-tag">リピート促進</div>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-num">03</div>
+      <div class="feature-title">インストール不要・すぐ使える</div>
+      <div class="feature-desc">URLを開くだけで使えます。タブレット1台で店主とお客さんが共有。メンバーはスマホから残高・履歴・ランキングを確認できます。</div>
+      <div class="feature-tag">導入即日</div>
+    </div>
+  </div>
+</section>
+
+<!-- SIMULATION -->
+<section class="sim-section" id="simulation">
+  <div class="section-label">SIMULATION</div>
+  <h2 class="section-title">原価シミュレーション</h2>
+  <p class="section-sub">¥5,000 / プレミアム20% / 飲み物¥1,000 / 原価¥175の場合</p>
+
+  <div class="sim-cards">
+    <!-- ① -->
+    <div class="sim-card fade-in" style="background:var(--dark2);border:1px solid var(--border)">
+      <div class="sim-head" style="background:rgba(192,57,43,0.1);border-bottom:1px solid var(--border)">
+        <div class="sim-head-title" style="color:#e07060">① PayPayそのまま</div>
+        <div class="sim-head-tag" style="color:var(--gray)">5杯分</div>
+      </div>
+      <div class="sim-body">
+        <div class="sim-row"><span class="sim-row-label">売上（領収書）</span><span class="sim-row-val">¥5,000</span></div>
+        <div class="sim-row"><span class="sim-row-label">PayPay手数料 1.6%</span><span class="sim-row-val" style="color:#e07060">-¥80</span></div>
+        <div class="sim-row"><span class="sim-row-label">原価（¥175×5杯）</span><span class="sim-row-val" style="color:var(--gray)">-¥875</span></div>
+        <div class="sim-divider"></div>
+        <div class="sim-total"><span>実質利益</span><span style="font-family:'DM Mono',monospace">¥4,045</span></div>
+        <div class="sim-metrics">
+          <div class="sim-metric"><div class="sim-metric-label">利益率</div><div class="sim-metric-val" style="color:#4aaa7a">80.9%</div></div>
+          <div class="sim-metric"><div class="sim-metric-label">客の得</div><div class="sim-metric-val" style="color:#e07060">¥0</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ③ -->
+    <div class="sim-card fade-in" style="background:var(--dark2);border:1px solid rgba(42,154,90,0.5)">
+      <div class="sim-head" style="background:rgba(42,154,90,0.12);border-bottom:1px solid rgba(42,154,90,0.3)">
+        <div class="sim-head-title" style="color:#4aaa7a">③ 現金チャージ 20%</div>
+        <div class="sim-head-tag" style="color:#4aaa7a;font-weight:700">★ BEST</div>
+      </div>
+      <div class="sim-body">
+        <div class="sim-row"><span class="sim-row-label">売上（領収書）</span><span class="sim-row-val">¥5,000</span></div>
+        <div class="sim-row"><span class="sim-row-label">手数料</span><span class="sim-row-val" style="color:#4aaa7a">¥0</span></div>
+        <div class="sim-row"><span class="sim-row-label">原価（¥175×5杯）</span><span class="sim-row-val" style="color:var(--gray)">-¥875</span></div>
+        <div class="sim-row"><span class="sim-row-label">ボーナス原価（1杯）</span><span class="sim-row-val" style="color:#4aaa7a">-¥175</span></div>
+        <div class="sim-divider"></div>
+        <div class="sim-total" style="color:#4aaa7a"><span>実質利益</span><span style="font-family:'DM Mono',monospace">¥3,950</span></div>
+        <div class="sim-metrics" style="grid-template-columns:1fr 1fr 1fr">
+          <div class="sim-metric"><div class="sim-metric-label">利益率</div><div class="sim-metric-val" style="color:#4aaa7a">79.0%</div></div>
+          <div class="sim-metric"><div class="sim-metric-label">実質利益</div><div class="sim-metric-val" style="color:#4aaa7a">¥3,950</div></div>
+          <div class="sim-metric"><div class="sim-metric-label">客の得</div><div class="sim-metric-val" style="color:#4aaa7a">¥1,000</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sim-note fade-in">
+    💡 ①と③の利益率差はわずか<strong>1.9%（¥95）</strong>。<br>
+    ③は¥175のコストでお客さんに¥1,000の満足感を提供。リピートが1回増えれば¥95の差は簡単に逆転します。
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-label">HOW IT WORKS</div>
+  <h2 class="section-title">導入の流れ</h2>
+  <p class="section-sub">最短当日から使い始められます</p>
+
+  <div class="steps">
+    <div class="step-item fade-in">
+      <div class="step-circle">1</div>
+      <div class="step-content">
+        <div class="step-content-title">お問い合わせ</div>
+        <div class="step-content-desc">メールでお気軽にご連絡ください。導入のご説明をします。</div>
+      </div>
+    </div>
+    <div class="step-item fade-in">
+      <div class="step-circle">2</div>
+      <div class="step-content">
+        <div class="step-content-title">年間利用料のお支払い</div>
+        <div class="step-content-desc">年間¥5,000をお振込みいただきます。PayPay送金も対応。</div>
+      </div>
+    </div>
+    <div class="step-item fade-in">
+      <div class="step-circle">3</div>
+      <div class="step-content">
+        <div class="step-content-title">セットアップ</div>
+        <div class="step-content-desc">手順書に沿ってFirebase・Netlifyを設定。アプリのURLが発行されます。遠隔サポートあり。</div>
+      </div>
+    </div>
+    <div class="step-item fade-in">
+      <div class="step-circle">4</div>
+      <div class="step-content">
+        <div class="step-content-title">店舗情報を設定</div>
+        <div class="step-content-desc">店名・カラー・PIN・プレミアム率を設定。メンバーを登録して完了。</div>
+      </div>
+    </div>
+    <div class="step-item fade-in">
+      <div class="step-circle">5</div>
+      <div class="step-content">
+        <div class="step-content-title">運用スタート</div>
+        <div class="step-content-desc">タブレット1台でチャージ・支払い・売上管理が始められます。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background:var(--dark);border-top:1px solid var(--border)">
+  <div class="section-label">PRICING</div>
+  <h2 class="section-title">料金プラン</h2>
+  <p class="section-sub">シンプルな1プランのみ</p>
+
+  <div class="pricing-card fade-in">
+    <div class="pricing-head">
+      <div class="pricing-name">スタンダードプラン</div>
+      <div class="pricing-price"><span>¥</span>5,000</div>
+      <div class="pricing-period">年間（税込）/ 月換算 約¥417</div>
+    </div>
+    <div class="pricing-features">
+      <div class="pricing-feature">メンバー最大10名</div>
+      <div class="pricing-feature">チャージ・支払い・売上管理</div>
+      <div class="pricing-feature">ボーナスポイントランキング</div>
+      <div class="pricing-feature">現金・PayPayチャージ対応</div>
+      <div class="pricing-feature">テーマカラー・店名カスタム</div>
+      <div class="pricing-feature">リアルタイム複数端末同期</div>
+      <div class="pricing-feature">メールサポート付き</div>
+      <div class="pricing-feature">遠隔セットアップサポート</div>
+    </div>
+    <a href="#contact" class="pricing-cta">導入を申し込む</a>
+    <div class="pricing-note">導入費用無料 / 初月から全機能使えます</div>
+  </div>
+
+  <div style="background:var(--dark2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center">
+    <div style="font-size:13px;font-weight:700;margin-bottom:6px">10店舗以上の導入をお考えの方</div>
+    <div style="font-size:12px;color:var(--gray);line-height:1.8">複数店舗割引あり。<br>お気軽にご相談ください。</div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="download-section" id="download">
+  <div class="section-label">DOWNLOAD</div>
+  <h2 class="section-title">資料ダウンロード</h2>
+  <p class="section-sub">導入前に内容をご確認ください</p>
+
+  <div class="download-cards">
+    <a href="setup_guide.html" class="download-card" download>
+      <div class="download-icon">📋</div>
+      <div class="download-info">
+        <div class="download-name">セットアップ手順書</div>
+        <div class="download-desc">Firebase・Netlify設定から初期設定まで</div>
+      </div>
+      <div class="download-arrow">↓</div>
+    </a>
+    <a href="wallet_generator.html" class="download-card" download>
+      <div class="download-icon">⚙️</div>
+      <div class="download-info">
+        <div class="download-name">アプリ生成ツール</div>
+        <div class="download-desc">firebaseConfigを貼るだけでindex.htmlを生成</div>
+      </div>
+      <div class="download-arrow">↓</div>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">CONTACT</div>
+  <h2 class="section-title">お問い合わせ</h2>
+
+  <div class="contact-card fade-in">
+    <div class="contact-title">導入・ご質問はメールで</div>
+    <div class="contact-desc">
+      導入のご相談・ご質問はメールにてお気軽にどうぞ。<br>
+      通常2営業日以内にご返信します。
+    </div>
+    <a href="mailto:kouyama.keiichi@gmail.com" class="contact-email">
+      kouyama.keiichi@gmail.com
+    </a>
+    <div class="contact-note">
+      件名に「お店のお得ウォレット 問い合わせ」と<br>記載いただけるとスムーズです。
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">お店のお得ウォレット</div>
+  <div class="footer-copy">
+    © 2026 お店のお得ウォレット<br>
+    手数料ゼロの店内専用デジタル通貨アプリ
+  </div>
+</footer>
+
+<script>
+// スクロールアニメーション
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
